@@ -1,0 +1,120 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f1efe7"><title>Coiseras — Ferramentas experimentais</title><meta name="description" content="Ferramentas experimentais para o cotidiano criativo."><link rel="icon" href="assets/luneta.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f1efe7;--ink:#171717;--label-size:clamp(10px,1vw,14px)}
+body{margin:0;background:var(--paper) url("assets/wallpaper.webp") center center / cover no-repeat;color:var(--ink);font-family:Inter,Arial,sans-serif}
+main{position:relative;min-height:100svh;max-width:1800px;margin:auto;overflow:hidden}
+header{position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);width:min(64%,1100px);text-align:center}
+.brand{margin:0;line-height:0}.brand img{width:100%;height:auto;display:block}
+.home{display:block;cursor:pointer}.home:focus-visible{outline:2px dashed var(--ink);outline-offset:6px}
+header p{margin:-.4em 0 0;font-size:var(--label-size);font-weight:600;line-height:1.18;letter-spacing:normal}
+.tool{--bg:#fff;--fg:#171717;--rest:0deg;--tilt:-7deg;--period:8s;--delay:0s;position:absolute;width:min(clamp(146px,15.1vw,240px),26vh);aspect-ratio:4/5;display:block;color:var(--ink);text-align:left;text-decoration:none;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:1}
+.tool:nth-child(1){left:38.9%;top:30.2%}
+.tool:nth-child(2){left:60.6%;top:65%;--bg:#000;--fg:#fff;--rest:4deg;--tilt:10deg;--period:9.4s;--delay:-3s}
+.tool:nth-child(3){left:14.9%;top:55.3%;--bg:#ffdc00;--rest:-4deg;--tilt:-10deg;--period:7.2s;--delay:-5s}
+.tool:nth-child(4){left:84.3%;top:37.7%;--bg:#2445ed;--fg:#fff;--tilt:7deg;--period:10s;--delay:-2s}
+.sticker{position:relative;isolation:isolate;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:8% 8% 9%;pointer-events:none;transform:rotate(var(--rest));animation:float var(--period) ease-in-out infinite;animation-delay:var(--delay);transition:transform .18s ease,color .18s ease;color:var(--ink)}
+.sticker::before,.sticker::after{content:"";position:absolute;inset:0;background:#171717;z-index:-2}
+.sticker::after{inset:1px;background:#f8f7f2;z-index:-1;transition:background .18s ease}
+.art{display:block;width:82%;height:100%;min-height:0;object-fit:contain;-webkit-user-drag:none;pointer-events:none}.art-zone{width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:10px}
+
+.card-arrow{position:absolute;top:7%;right:8%;font-size:clamp(15px,1.55vw,22px);line-height:1}
+.card-copy{width:100%;min-height:63px;flex-shrink:0;display:flex;flex-direction:column;gap:5px}
+.tool h2{font-size:clamp(12px,1.12vw,16px);font-weight:800;line-height:1.15;letter-spacing:-.04em;margin:0;color:inherit}
+.tool .desc{font-size:clamp(10px,.85vw,12px);line-height:1.32;font-weight:400;margin:0;color:inherit;opacity:.85}
+.tool:is(:focus-visible,.dragging) .sticker{color:var(--fg)}
+.tool:is(:focus-visible,.dragging) .sticker::after{background:var(--bg)}
+.tool:is(:nth-child(2),:nth-child(4)):is(:focus-visible,.dragging) .art{filter:invert(1)}
+@media(hover:hover){.tool:hover .sticker{color:var(--fg)}.tool:hover .sticker::after{background:var(--bg)}.tool:is(:nth-child(2),:nth-child(4)):hover .art{filter:invert(1)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.tool:focus-visible{outline:none;z-index:4}
+.tool:focus-visible .sticker,.tool.dragging .sticker{animation-play-state:paused;transform:rotate(var(--tilt)) scale(1.1)}
+.tool:focus-visible .sticker,.tool.dragging .sticker{outline:1px dashed var(--ink);outline-offset:5px}
+@media(hover:hover){.tool:hover{z-index:3}.tool:hover .sticker{animation-play-state:paused;transform:rotate(var(--tilt)) scale(1.1)}.tool:hover .sticker{outline:1px dashed var(--ink);outline-offset:5px}}
+.tool.dragging{cursor:grabbing;z-index:5}.tool.dragging .sticker{transform:rotate(-5deg) scale(1.045)}
+@media(max-width:760px),(max-height:600px){
+ main{min-height:max(790px,100svh)}
+ header{top:15%;width:min(86%,520px)}
+ :root{--label-size:clamp(10px,2.9vw,13px)}
+ header p{margin-top:-.2em}
+ .tool{width:min(39vw,168px)}
+ .tool h2{font-size:clamp(12px,3.25vw,14px)}
+ .tool .desc{font-size:clamp(10px,2.8vw,11px)}
+ .card-copy{min-height:64px}
+ .tool:nth-child(1){left:25%;top:38%}
+ .tool:nth-child(2){left:75%;top:43%}
+ .tool:nth-child(3){left:25%;top:69%}
+ .tool:nth-child(4){left:75%;top:74%}
+}
+@media(prefers-reduced-motion:reduce){.tool .sticker{animation:none;transition:none;transform:rotate(var(--rest))!important}}
+
+/* About, kept separate from the interactive desktop. */
+.about-trigger{position:absolute;right:clamp(18px,3vw,44px);bottom:clamp(16px,3vh,32px);z-index:10;font:600 var(--label-size)/1.18 Inter,Arial,sans-serif;color:var(--ink);border:0;padding:6px 8px;background:var(--paper);cursor:pointer}
+.about-trigger:hover,.about-trigger:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.about-trigger:focus-visible{outline:1px dashed currentColor;outline-offset:4px}
+#about{position:fixed;inset:0;margin:auto;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid #171717;background:#fff;color:#171717;overflow:auto;font-family:Inter,Arial,sans-serif}
+#about::backdrop{background:rgba(23,23,23,.22)}
+.about-bar{display:flex;align-items:center;justify-content:space-between;background:#171717;color:#fff;min-height:36px;padding:0 9px 0 12px;cursor:grab;touch-action:none;user-select:none}
+.about-bar.dragging{cursor:grabbing}.about-bar span{font-size:12px;font-weight:600}
+.about-close{border:0;background:transparent;color:#fff;font:inherit;font-size:23px;line-height:1;width:28px;height:28px;cursor:pointer}
+.about-close:focus-visible{outline:1px dashed #fff;outline-offset:1px}
+.about-close:hover{background:#fff;color:#171717}
+.about-content{padding:22px 24px 20px}
+.about-content p{font-size:14px;line-height:1.5;margin:0}
+.about-content .credit{margin-top:22px;font-size:12px;font-weight:600}
+.about-content .version{font-size:11px;color:#555;margin-top:20px}.about-content .version strong{font-weight:700}
+
+/* Hidden in plain sight: Juca stays part of the original wallpaper. */
+html{background:var(--paper)}
+body{position:relative;overflow-x:clip}
+.juca{position:absolute;z-index:0;display:block;background:transparent;border:0;padding:0;margin:0;cursor:default;transform:translate(-50%,-50%);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.juca[hidden]{display:none}
+.juca:focus-visible{outline:1px dashed var(--ink);outline-offset:2px}
+.juca-bark{position:absolute;left:var(--bark-left,70%);bottom:83%;width:var(--bark-size,112px);height:auto;max-width:none;pointer-events:none;opacity:0;transform:translateY(4px) scale(.65) rotate(-5deg);transform-origin:15% 90%;transition:opacity .13s ease,transform .19s cubic-bezier(.2,1.5,.5,1);user-select:none;-webkit-user-drag:none}
+.juca.is-barking .juca-bark,.juca:focus-visible .juca-bark{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+@media(hover:hover){.juca:hover .juca-bark{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.juca-bark{transition:none;transform:none!important}}
+</style></head><body><main><header><h1 class="brand"><a class="home" href="./" aria-label="Coiseras — início, restaurar organização" title="Restaurar organização"><img src="assets/logo-coiseras.webp" alt="Coiseras" width="2048" height="627"></a></h1></header><button class="about-trigger" type="button" aria-haspopup="dialog" aria-controls="about">Sobre</button><nav class="tools" aria-label="Ferramentas disponíveis"><a class="tool" href="https://jainelo.github.io/conversor-win-mac/"><div class="sticker"><span class="card-arrow" aria-hidden="true">↗</span><div class="art-zone"><img class="art" src="assets/conversor.webp" alt=""></div><div class="card-copy"><h2>Conversor de caminho</h2><p class="desc">De Windows para o Mac.</p></div></div></a><a class="tool" href="https://jainelo.github.io/image-lab/"><div class="sticker"><span class="card-arrow" aria-hidden="true">↗</span><div class="art-zone"><img class="art" src="assets/image-lab.webp" alt=""></div><div class="card-copy"><h2>Image Lab</h2><p class="desc">Efeitos em poucos cliques.</p></div></div></a><a class="tool" href="https://jainelo.github.io/stencil-lab/"><div class="sticker"><span class="card-arrow" aria-hidden="true">↗</span><div class="art-zone"><img class="art" src="assets/stencil-type.webp" alt=""></div><div class="card-copy"><h2>Stencil Lab</h2><p class="desc">Use a TBWA Grotesk Bold em Stencil.</p></div></div></a><a class="tool" href="https://jainelo.github.io/safe-zone-checker/"><div class="sticker"><span class="card-arrow" aria-hidden="true">↗</span><div class="art-zone"><img class="art" src="assets/safe.webp" alt=""></div><div class="card-copy"><h2>Safe Zone Checker</h2><p class="desc">Seu layout está na área segura?</p></div></div></a></nav></main><button class="juca" type="button" aria-label="Juca — Au Au!" hidden><img class="juca-bark" src="assets/au-au.webp" width="675" height="504" alt="" draggable="false"></button><dialog id="about" aria-labelledby="about-title"><div class="about-bar"><span id="about-title">Sobre</span><button class="about-close" type="button" aria-label="Fechar" autofocus>×</button></div><div class="about-content"><p>O Coiseras é uma coleção independente de ferramentas experimentais para o dia a dia.</p><p class="version">Versão 1.0 · Dezembro de 2026 · Por <strong>Jaíne Lô</strong></p></div></dialog><script>
+(()=>{const main=document.querySelector('main'), items=[...document.querySelectorAll('.tool')], reset=document.querySelector('.home');const mq=matchMedia('(max-width:760px),(max-height:600px)');function defaults(){
+ if(mq.matches)return [[25,38],[75,43],[25,69],[75,74]];
+ return [[38.9,30.2],[60.6,65],[14.9,55.3],[84.3,37.7]];
+ }const key=()=> 'coiseras.positions.wallpaper.'+(mq.matches?'compact':'desktop');let positions,drag=null,blocked=null;
+function load(){try{const v=JSON.parse(localStorage.getItem(key()));if(Array.isArray(v)&&v.length===items.length&&v.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))return v}catch{}return defaults()}
+function save(){try{localStorage.setItem(key(),JSON.stringify(positions))}catch{}}
+function place(i,x,y){const a=items[i],w=main.clientWidth,h=main.clientHeight;const mx=Math.min(50,(a.offsetWidth*.61+5)/w*100),my=Math.min(50,(a.offsetHeight*.61+5)/h*100);x=Math.max(mx,Math.min(100-mx,x));y=Math.max(my,Math.min(100-my,y));positions[i]=[x,y];a.style.left=x+'%';a.style.top=y+'%'}
+function layout(){positions.forEach((p,i)=>place(i,...p))}function init(){positions=load();layout()}main.classList.add('ready');init();
+items.forEach((a,i)=>{a.draggable=false;a.addEventListener('dragstart',e=>e.preventDefault());a.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;blocked=null;drag={i,id:e.pointerId,x:e.clientX,y:e.clientY,start:[...positions[i]],moved:false};a.setPointerCapture(e.pointerId)});a.addEventListener('pointermove',e=>{if(!drag||drag.i!==i||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<7)return;drag.moved=true;a.classList.add('dragging');place(i,drag.start[0]+dx/main.clientWidth*100,drag.start[1]+dy/main.clientHeight*100)});function finish(e){if(!drag||drag.i!==i||drag.id!==e.pointerId)return;if(drag.moved){blocked=a;save()}a.classList.remove('dragging');drag=null}a.addEventListener('pointerup',finish);a.addEventListener('pointercancel',finish);a.addEventListener('lostpointercapture',finish);a.addEventListener('click',e=>{if(blocked===a&&e.detail!==0){e.preventDefault();blocked=null}})});
+reset.addEventListener('click',e=>{e.preventDefault();positions=defaults();layout();save()});mq.addEventListener('change',init);window.addEventListener('resize',layout);window.addEventListener('load',layout);
+})();
+(()=>{const dialog=document.getElementById('about'),trigger=document.querySelector('.about-trigger'),bar=dialog.querySelector('.about-bar'),close=dialog.querySelector('.about-close');let drag=null,offset=[0,0];
+function position(x,y){const r=dialog.getBoundingClientRect(),baseX=r.x-offset[0],baseY=r.y-offset[1];x=Math.max(8-baseX,Math.min(innerWidth-8-baseX-r.width,x));y=Math.max(8-baseY,Math.min(innerHeight-8-baseY-r.height,y));offset=[x,y];dialog.style.transform='translate('+x+'px,'+y+'px)'}
+trigger.addEventListener('click',()=>{offset=[0,0];dialog.style.transform='';dialog.showModal();close.focus()});
+close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{drag=null;bar.classList.remove('dragging');trigger.focus()});
+dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
+bar.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary||e.target.closest('button'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:[...offset]};bar.setPointerCapture(e.pointerId);bar.classList.add('dragging')});
+bar.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;position(drag.start[0]+e.clientX-drag.x,drag.start[1]+e.clientY-drag.y)});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])bar.addEventListener(name,()=>{drag=null;bar.classList.remove('dragging')});
+window.addEventListener('resize',()=>{if(dialog.open)position(...offset)});
+})();
+
+(()=>{const dog=document.querySelector('.juca');let timer;
+// Source wallpaper: 1920×1080; Juca's centre is (1435,790).
+function alignJuca(){
+ const w=document.body.clientWidth,h=document.body.clientHeight;
+ if(!w||!h)return;
+ const scale=Math.max(w/1920,h/1080);
+ const x=(w-1920*scale)/2+1435*scale, y=(h-1080*scale)/2+790*scale;
+ const hit=Math.max(36,78*scale), size=Math.max(75,Math.min(158,128*scale));
+ dog.hidden=x<0||x>w||y<0||y>h;
+ if(dog.hidden)return;
+ dog.style.left=x+'px';dog.style.top=y+'px';dog.style.width=hit+'px';dog.style.height=hit+'px';
+ dog.style.setProperty('--bark-size',size+'px');
+ const start=x+hit*.2;
+ const limited=Math.max(4,Math.min(w-size-4,start));
+ dog.style.setProperty('--bark-left',(limited-x+hit/2)+'px');
+}
+dog.addEventListener('click',()=>{clearTimeout(timer);dog.classList.add('is-barking');timer=setTimeout(()=>dog.classList.remove('is-barking'),1300)});
+window.addEventListener('resize',alignJuca);window.addEventListener('load',alignJuca);
+if('ResizeObserver' in window)new ResizeObserver(alignJuca).observe(document.body);
+alignJuca();
+})();
+</script></body></html>
